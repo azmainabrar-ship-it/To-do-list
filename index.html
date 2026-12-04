@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Daily To-Do List</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daily List home"><span class="brand-mark">✓</span> daylist</a>
+        <span class="today-label" id="today-label"></span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A little progress, every day</p>
+        <h1 id="page-title">Make today <span>count.</span></h1>
+        <p class="intro-copy">Keep your tasks in one calm, clear place.</p>
+      </section>
+
+      <section class="task-card" aria-label="To-do list">
+        <form class="add-form" id="add-form">
+          <label class="sr-only" for="task-input">Add a new task</label>
+          <input id="task-input" name="task" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" aria-describedby="form-message" />
+          <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+        </form>
+        <p id="form-message" class="form-message" role="alert" aria-live="assertive"></p>
+
+        <div class="list-toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <span id="task-count" class="task-count">0 tasks</span>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite">Loading your tasks…</div>
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+        <div class="card-footer"><span class="footer-dot"></span><span id="footer-message">Your list is ready when you are.</span></div>
+      </section>
+
+      <footer class="page-footer">Small steps add up. <span>✦</span></footer>
+    </main>
+  </body>
+</html>
